@@ -57,8 +57,9 @@ log = logging.getLogger("concord.orchestrator")
 # ── Load agent config ────────────────────────────────────────────────────────
 
 def _load_cfg() -> dict:
-    for path in ("agent_config.yaml", "../agent_config.yaml"):
-        p = Path(path)
+    # Use paths relative to this file so Vercel's CWD doesn't matter
+    _here = Path(__file__).parent
+    for p in (_here / "../agent_config.yaml", _here / "agent_config.yaml", Path("agent_config.yaml"), Path("../agent_config.yaml")):
         if p.exists():
             return yaml.safe_load(p.read_text(encoding="utf-8"))
     raise FileNotFoundError("agent_config.yaml not found. Copy agent_config.yaml.template and fill in credentials.")
@@ -77,8 +78,11 @@ app.add_middleware(
 
 # Serve the dashboard static files
 _dashboard_dir = Path(__file__).parent.parent / "dashboard"
-if _dashboard_dir.exists():
-    app.mount("/static", StaticFiles(directory=str(_dashboard_dir)), name="static")
+try:
+    if _dashboard_dir.exists():
+        app.mount("/static", StaticFiles(directory=str(_dashboard_dir)), name="static")
+except Exception as _static_err:
+    log.warning("Could not mount static files: %s", _static_err)
 
 
 @app.on_event("startup")
