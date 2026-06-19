@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concord SOC — Incident Console</title>
+  <meta name="description" content="Concord: Autonomous Security Operations Center. Real-time incident response coordination across 5 AI agents.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+    <!-- ── Topbar (Part 5.2) ─────────────────────────────────── -->
+    <header class="topbar">
+      <span class="topbar-brand">Concord</span>
+      <span class="topbar-badge">SOC</span>
+      <div class="topbar-divider"></div>
+      <a href="/" class="btn btn-secondary btn-sm">← Back to Home</a>
+      <span class="topbar-incident" id="incident-id" style="display:none;"></span>
+      <span class="severity unknown" id="incident-severity" style="display:none;"></span>
+      
+      <div class="topbar-right">
+        <div class="live-indicator">
+          <span class="live-dot" id="live-dot"></span>
+          <span id="live-status-text">Standby</span>
+        </div>
+        <span class="sla-timer" id="incident-timer">--:--</span>
+        <button class="btn btn-secondary btn-sm" id="export-log-btn" onclick="downloadAuditLog()" disabled>
+          ↓ Audit Log
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="toggleDrawer(true)">New Alert</button>
+      </div>
+    </header>
+
+    <!-- ── Incident Banner (Part 5.3) ────────────────────────── -->
+    <div class="incident-banner" id="incident-banner" style="display:none;">
+      <div class="incident-banner-item">
+        <span class="incident-banner-key">Source</span>
+        <span class="incident-banner-val" id="banner-source">—</span>
+      </div>
+      <div class="banner-sep"></div>
+      <div class="incident-banner-item">
+        <span class="incident-banner-key">System</span>
+        <span class="incident-banner-val" id="banner-system">—</span>
+      </div>
+      <div class="banner-sep"></div>
+      <div class="incident-banner-item">
+        <span class="incident-banner-key">Started</span>
+        <span class="incident-banner-val" id="banner-time">—</span>
+      </div>
+      <div class="banner-sep"></div>
+      <div class="incident-banner-item">
+        <span class="incident-banner-key">Revisions</span>
+        <span class="incident-banner-val" id="banner-revisions">—</span>
+      </div>
+      <div class="banner-sep"></div>
+      <div class="incident-banner-item">
+        <span class="incident-banner-key">Phase</span>
+        <span class="incident-banner-val" id="banner-phase">—</span>
+      </div>
+      <div class="incident-banner-item" style="margin-left:auto;">
+        <span class="download-success-msg" id="download-success-msg"></span>
+      </div>
+    </div>
+
+    <!-- ── Main Body (Part 5.1) ──────────────────────────────── -->
+    <div class="main-body">
+      
+      <!-- ── Left Sidebar (Part 5.4) ─────────────────────────── -->
+      <aside class="sidebar-left" aria-label="Incident Timeline">
+        <div class="incident-selector">
+          <span class="sidebar-section-title">Incidents</span>
+          <ul class="incident-list" id="incident-selector">
+            <li style="color:var(--text-muted);font-size:var(--text-sm);padding:var(--space-2) var(--space-3);">No incidents yet</li>
+          </ul>
+        </div>
+
+        <span class="sidebar-section-title">Incident Timeline</span>
+        <div class="timeline" id="timeline-list">
+          <div class="timeline-item" id="beat-intake">
+            <div class="timeline-dot pending"></div>
+            <div class="timeline-content">
+              <div class="timeline-phase pending">Intake</div>
+              <div class="timeline-elapsed" id="time-intake">—</div>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="beat-triage">
+            <div class="timeline-dot pending"></div>
+            <div class="timeline-content">
+              <div class="timeline-phase pending">Triage</div>
+              <div class="timeline-elapsed" id="time-triage">—</div>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="beat-forensics">
+            <div class="timeline-dot pending"></div>
+            <div class="timeline-content">
+              <div class="timeline-phase pending">Forensics</div>
+              <div class="timeline-elapsed" id="time-forensics">—</div>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="beat-containment">
+            <div class="timeline-dot pending"></div>
+            <div class="timeline-content">
+              <div class="timeline-phase pending">Containment</div>
+              <div class="timeline-elapsed" id="time-containment">—</div>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="beat-comms">
+            <div class="timeline-dot pending"></div>
+            <div class="timeline-content">
+              <div class="timeline-phase pending">Comms Review</div>
+              <div class="timeline-elapsed" id="time-comms">—</div>
+            </div>
+          </div>
+
+          <div class="timeline-item" id="beat-report">
+            <div class="timeline-dot pending"></div>
+            <div class="timeline-content">
+              <div class="timeline-phase pending">Closed</div>
+              <div class="timeline-elapsed" id="time-report">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:var(--space-8); border-top:1px solid var(--border); padding-top:var(--space-4);">
+          <span class="sidebar-section-title">Revision History</span>
+          <div class="revision-history-list" id="revision-history-list">
+            No revisions
+          </div>
+        </div>
+      </aside>
+
+      <!-- ── Feed Panel (Part 5.5) ───────────────────────────── -->
+      <main class="feed-panel" id="feed-panel" aria-label="Room Feed">
+        <div class="feed-header">
+          <span class="feed-header-title">Room Feed</span>
+          <div class="feed-header-right">
+            <span class="message-count-badge" id="message-count-badge" style="display:none;">0</span>
+          </div>
+        </div>
+
+        <div id="feed-scroll">
+          <div class="feed-empty" id="empty-feed">
+            Waiting for incident — fire an alert to begin
+          </div>
+        </div>
+      </main>
+
+      <!-- ── Right Sidebar (Part 5.6) ────────────────────────── -->
+      <aside class="sidebar-right" aria-label="Incident Context">
+        <span class="sidebar-section-title">Specialists</span>
+        <div id="agent-cards">
+          <!-- Triage -->
+          <div class="agent-card" id="card-triage">
+            <div class="agent-card-row">
+              <div class="agent-dot-name">
+                <span class="agent-dot triage"></span>
+                <span class="agent-name-text">Triage</span>
+              </div>
+              <span class="status-badge dormant" id="pill-triage">dormant</span>
+            </div>
+            <div class="agent-model-text">llama-3.3-70b via Groq</div>
+          </div>
+
+          <!-- Forensics -->
+          <div class="agent-card" id="card-forensics">
+            <div class="agent-card-row">
+              <div class="agent-dot-name">
+                <span class="agent-dot forensics"></span>
+                <span class="agent-name-text">Forensics</span>
+              </div>
+              <span class="status-badge dormant" id="pill-forensics">dormant</span>
+            </div>
+            <div class="agent-model-text">llama-3.3-70b via Groq</div>
+          </div>
+
+          <!-- Containment -->
+          <div class="agent-card" id="card-containment">
+            <div class="agent-card-row">
+              <div class="agent-dot-name">
+                <span class="agent-dot containment"></span>
+                <span class="agent-name-text">Containment</span>
+              </div>
+              <span class="status-badge dormant" id="pill-containment">dormant</span>
+            </div>
+            <div class="agent-model-text">llama-3.3-70b via Groq</div>
+          </div>
+
+          <!-- Communications -->
+          <div class="agent-card" id="card-communications">
+            <div class="agent-card-row">
+              <div class="agent-dot-name">
+                <span class="agent-dot comms"></span>
+                <span class="agent-name-text">Communications</span>
+              </div>
+              <span class="status-badge dormant" id="pill-communications">dormant</span>
+            </div>
+            <div class="agent-model-text">llama-3.3-70b via Groq</div>
+          </div>
+
+          <!-- RCA -->
+          <div class="agent-card" id="card-rootcause">
+            <div class="agent-card-row">
+              <div class="agent-dot-name">
+                <span class="agent-dot rca"></span>
+                <span class="agent-name-text">Root-Cause Analyst</span>
+              </div>
+              <span class="status-badge dormant" id="pill-rca">dormant</span>
+            </div>
+            <div class="agent-model-text">llama-3.3-70b via Groq</div>
+          </div>
+        </div>
+
+        <!-- The Gate -->
+        <div class="gate-block" id="gate-block">
+          <div class="sidebar-section-title">THE GATE</div>
+          <div class="gate-check unmet" id="gate-forensics">
+            <span>○</span>
+            <span>Forensics findings received</span>
+          </div>
+          <div class="gate-check unmet" id="gate-containment">
+            <span>○</span>
+            <span>Containment plan received</span>
+          </div>
+          <div class="gate-status locked" id="gate-status">🔒 Gate locked</div>
+        </div>
+
+        <!-- Action Center -->
+        <div class="action-card" id="action-card">
+          <div class="action-card-label">Analyst Decision Required</div>
+          <div class="action-buttons" id="decision-buttons-row">
+            <button class="btn btn-success" id="btn-approve" onclick="sendApprove()">Approve</button>
+            <button class="btn btn-warning" id="btn-revise" onclick="showReviseInput()">Revise</button>
+          </div>
+          <textarea class="revise-input" id="revise-input" placeholder="Describe the changes you'd like the Communications agent to make..."></textarea>
+          <div class="action-revision-buttons" id="revision-submit-row" style="display:none;">
+            <button class="btn btn-secondary btn-sm" onclick="cancelRevise()">Cancel</button>
+            <button class="btn btn-warning btn-sm" id="btn-revise-send" onclick="sendRevise()">Send Revision</button>
+          </div>
+        </div>
+
+        <!-- Export -->
+        <div class="export-row">
+          <button class="btn btn-secondary btn-sm" id="export-log-btn-sidebar" onclick="downloadAuditLog()" disabled>
+            Download Audit Log
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ── Alert Drawer Overlay ─────────────────────────────── -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer(false)"></div>
+
+  <!-- ── Alert Drawer (Part 5.7) ──────────────────────────── -->
+  <div class="drawer" id="custom-alert-drawer" role="dialog" aria-label="New Alert">
+    <div class="drawer-header">
+      <span class="drawer-title">Fire New Alert</span>
+      <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close drawer">&#10005;</button>
+    </div>
+
+    <div>
+      <div class="field-label" style="margin-bottom:var(--space-2);">Quick Scenarios</div>
+      <div class="scenario-chips">
+        <button class="scenario-chip" id="chip-sql" onclick="selectScenarioPreset('sql_injection')">SQL Injection</button>
+        <button class="scenario-chip" id="chip-ransomware" onclick="selectScenarioPreset('ransomware')">Ransomware</button>
+        <button class="scenario-chip" id="chip-exfil" onclick="selectScenarioPreset('data_exfiltration')">Data Exfil</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="alert-source">Alert Source</label>
+      <input class="field-input" id="alert-source" type="text" placeholder="e.g. Cloudflare WAF">
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="alert-system">Affected System</label>
+      <input class="field-input" id="alert-system" type="text" placeholder="e.g. api.payments.internal">
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="alert-description">Description</label>
+      <textarea class="field-textarea" id="alert-description"
+        placeholder="Describe the alert in detail — what was detected, from where, with what indicators..."></textarea>
+    </div>
+
+    <button class="btn btn-primary" id="fire-alert-btn" onclick="submitDrawerAlert()">
+      Fire Alert
+    </button>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

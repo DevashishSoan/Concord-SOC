@@ -1,0 +1,35 @@
+# ══════════════════════════════════════════════════════════════════
+#  CONCORD — Agent Configuration Template
+#  Copy to agent_config.yaml and fill in your Band agent credentials.
+#  Create each agent at https://app.band.ai/agents → New Agent → Remote Agent
+#  Copy the Agent UUID and the API Key shown at creation time.
+#  Never commit agent_config.yaml to version control.
+# ══════════════════════════════════════════════════════════════════
+
+# Band agent name must match EXACTLY what you registered at app.band.ai.
+# The `agent_name` field here is used in @mention routing.
+
+triage:
+  agent_id: "YOUR-TRIAGE-AGENT-UUID"
+  api_key: "YOUR-TRIAGE-API-KEY"
+  agent_name: "Triage"
+
+forensics:
+  agent_id: "YOUR-FORENSICS-AGENT-UUID"
+  api_key: "YOUR-FORENSICS-API-KEY"
+  agent_name: "Forensics"
+
+containment:
+  agent_id: "YOUR-CONTAINMENT-AGENT-UUID"
+  api_key: "YOUR-CONTAINMENT-API-KEY"
+  agent_name: "Containment"
+
+communications:
+  agent_id: "YOUR-COMMUNICATIONS-AGENT-UUID"
+  api_key: "YOUR-COMMUNICATIONS-API-KEY"
+  agent_name: "Communications"
+
+rootcause:
+  agent_id: "YOUR-ROOTCAUSE-AGENT-UUID"
+  api_key: "YOUR-ROOTCAUSE-API-KEY"
+  agent_name: "Root-Cause Analyst"

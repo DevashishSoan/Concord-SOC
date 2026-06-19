@@ -1,0 +1,7 @@
+{
+  "source": "WAF-PROD-01",
+  "description": "Repeated UNION-based SQL injection attempts detected against /api/v2/customers endpoint. 847 requests in 3 minutes from IP 185.220.101.47 (Tor exit node). Payload pattern: ' UNION SELECT username, password_hash, email FROM users-- matches known exploitation signature. Raw query fragments observed in application error logs. Database response times elevated by 340%. Suspicious data volume spike on customer-db-prod.fintech.internal outbound interface.",
+  "affected_system": "customer-db-prod.fintech.internal",
+  "timestamp": "2026-06-14T02:14:37Z",
+  "incident_id": "INC-DEMO-001"
+}

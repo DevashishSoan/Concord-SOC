@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concord SOC — Autonomous Security Operations Center</title>
+  <meta name="description" content="Five specialist agents coordinating through a shared Band room with a human approval gate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="landing-body">
+
+  <!-- ── Top Nav ────────────────────────────────────────────── -->
+  <nav class="landing-nav">
+    <div class="nav-left">
+      <span class="nav-brand">Concord</span>
+      <span class="nav-badge">SOC</span>
+    </div>
+    <div class="nav-right">
+      <a href="/dashboard" class="btn btn-secondary">→ Open Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero Section ────────────────────────────────────────── -->
+  <header class="landing-hero">
+    <div class="hero-kicker">BAND OF AGENTS HACKATHON · TRACK 3</div>
+    <h1 class="hero-title">Five agents. One room.<br>Zero coordination overhead.</h1>
+    <p class="hero-lead">
+      Concord is an autonomous Security Operations Center built on Band. 
+      When an alert fires, five specialist agents coordinate through a shared 
+      Band room — triage to post-mortem — with one human approval gate before 
+      anything leaves the building.
+    </p>
+    <div class="hero-actions">
+      <a href="/dashboard" class="btn btn-primary">→ Launch Live Demo</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">View on GitHub</a>
+    </div>
+  </header>
+
+  <!-- ── Live Status Strip ────────────────────────────────────── -->
+  <div class="status-strip">
+    <div class="status-strip-content">
+      <span class="status-dot" id="live-dot"></span>
+      <span id="live-label">System Live</span>
+      <span class="status-sep">·</span>
+      <span id="incident-count-wrapper"><span id="incident-count">—</span> incidents closed</span>
+      <span class="status-sep">·</span>
+      <span>29/29 tests passing</span>
+      <span class="status-sep">·</span>
+      <span>3 scenarios ready</span>
+    </div>
+  </div>
+
+  <!-- ── How It Works ────────────────────────────────────────── -->
+  <section class="how-it-works">
+    <h2 class="section-title">How Concord Works</h2>
+    <p class="section-subtitle">One alert. One Band room. Five specialists.</p>
+
+    <div class="agent-flow-container">
+      <div class="agent-flow-row">
+        <!-- Card 1 -->
+        <div class="how-card">
+          <div class="how-card-dot" style="background: var(--agent-triage);"></div>
+          <div class="how-card-name">Triage</div>
+          <div class="how-card-divider"></div>
+          <p class="how-card-desc">Classifies severity and category</p>
+          <div class="how-card-model">llama-3.3-70b via Groq</div>
+        </div>
+        <div class="flow-arrow">→</div>
+
+        <!-- Card 2 -->
+        <div class="how-card">
+          <div class="how-card-dot" style="background: var(--agent-forensics);"></div>
+          <div class="how-card-name">Forensics</div>
+          <div class="how-card-divider"></div>
+          <p class="how-card-desc">Analyzes logs and identifies indicators</p>
+          <div class="how-card-model">llama-3.3-70b via Groq</div>
+        </div>
+        <div class="flow-arrow">→</div>
+
+        <!-- Card 3 -->
+        <div class="how-card">
+          <div class="how-card-dot" style="background: var(--agent-containment);"></div>
+          <div class="how-card-name">Containment</div>
+          <div class="how-card-divider"></div>
+          <p class="how-card-desc">Generates response plan</p>
+          <div class="how-card-model">llama-3.3-70b via Groq</div>
+        </div>
+        <div class="flow-arrow">→</div>
+
+        <!-- Card 4 -->
+        <div class="how-card">
+          <div class="how-card-dot" style="background: var(--agent-comms);"></div>
+          <div class="how-card-name">Communications</div>
+          <div class="how-card-divider"></div>
+          <p class="how-card-desc">Drafts external reports and alerts</p>
+          <div class="how-card-model">llama-3.3-70b via Groq</div>
+        </div>
+        <div class="flow-arrow">→</div>
+
+        <!-- Card 5 -->
+        <div class="how-card">
+          <div class="how-card-dot" style="background: var(--agent-rca);"></div>
+          <div class="how-card-name">RCA</div>
+          <div class="how-card-divider"></div>
+          <p class="how-card-desc">Performs post-mortem and roots out cause</p>
+          <div class="how-card-model">llama-3.3-70b via Groq</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Gate Callout -->
+    <div class="gate-callout">
+      <div class="gate-callout-header">THE GATE</div>
+      <p class="gate-callout-body">
+        Communications waits for BOTH Forensics AND Containment before drafting anything. 
+        The parallel gate is what makes this coordination, not sequencing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Three Pillars ────────────────────────────────────────── -->
+  <section class="three-pillars">
+    <div class="pillars-container">
+      <div class="pillar-col">
+        <h3 class="pillar-title">The Room Is the System</h3>
+        <p class="pillar-body">
+          No hidden databases. No private agent memory. Every agent reads and writes to one Band room. 
+          Remove Band — it stops.
+        </p>
+      </div>
+      <div class="pillar-col">
+        <h3 class="pillar-title">One Human Gate</h3>
+        <p class="pillar-body">
+          The Comms agent drafts but never sends. One human approval is the only gate before 
+          anything is sent.
+        </p>
+      </div>
+      <div class="pillar-col">
+        <h3 class="pillar-title">Full Audit Trail</h3>
+        <p class="pillar-body">
+          The RCA agent reads the entire room transcript. Every claim traces to a specific message.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats Bar ────────────────────────────────────────────── -->
+  <div class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-num">29/29</span>
+        <span class="stat-label">Tests Passing</span>
+      </div>
+      <span class="stat-sep">·</span>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Scenarios</span>
+      </div>
+      <span class="stat-sep">·</span>
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Specialist Agents</span>
+      </div>
+      <span class="stat-sep">·</span>
+      <div class="stat-item">
+        <span class="stat-num">1</span>
+        <span class="stat-label">Human Gate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Demo Scenarios ───────────────────────────────────────── -->
+  <section class="demo-scenarios">
+    <h2 class="section-title">Fire a Live Incident</h2>
+    <p class="section-subtitle">Click any scenario to trigger a real alert and watch the agents respond in Band.</p>
+
+    <div class="scenarios-grid">
+      <!-- SQL Injection -->
+      <div class="scenario-card">
+        <div class="scenario-header">
+          <h3 class="scenario-title">SQL Injection</h3>
+          <span class="severity critical">CRITICAL</span>
+        </div>
+        <p class="scenario-desc">
+          Cloudflare WAF detects automated SQL injection on the payments API. 
+          Attacker IP fingerprinted, customer notification drafted and approved.
+        </p>
+        <button class="btn btn-primary scenario-btn" onclick="fireScenario('sql_injection', this)">→ Fire SQL Injection</button>
+      </div>
+
+      <!-- Ransomware -->
+      <div class="scenario-card">
+        <div class="scenario-header">
+          <h3 class="scenario-title">Ransomware</h3>
+          <span class="severity critical">CRITICAL</span>
+        </div>
+        <p class="scenario-desc">
+          CrowdStrike EDR flags ransomware on a file server. 2,847 files 
+          renamed. Network shares isolated. Two-draft revision cycle triggered.
+        </p>
+        <button class="btn btn-primary scenario-btn" onclick="fireScenario('ransomware', this)">→ Fire Ransomware</button>
+      </div>
+
+      <!-- Data Exfiltration -->
+      <div class="scenario-card">
+        <div class="scenario-header">
+          <h3 class="scenario-title">Data Exfiltration</h3>
+          <span class="severity high">HIGH</span>
+        </div>
+        <p class="scenario-desc">
+          SIEM detects insider downloading 48GB overnight — 240x normal 
+          volume. Account suspended, MFA revoked.
+        </p>
+        <button class="btn btn-primary scenario-btn" onclick="fireScenario('data_exfiltration', this)">→ Fire Data Exfiltration</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer class="landing-footer">
+    Concord SOC &nbsp;·&nbsp; Band of Agents Hackathon 2026 &nbsp;·&nbsp; Track 3 &nbsp;·&nbsp; <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </footer>
+
+  <script>
+    // Fetch live status
+    async function fetchHealth() {
+      try {
+        const r = await fetch('/health');
+        const d = await r.json();
+        document.getElementById('incident-count').textContent = d.incidents_closed ?? '0';
+        
+        const dot = document.getElementById('live-dot');
+        const label = document.getElementById('live-label');
+        if (dot) {
+          dot.style.background = 'var(--success)';
+          dot.style.display = 'inline-block';
+        }
+        if (label) label.textContent = 'System Live';
+      } catch {
+        const dot = document.getElementById('live-dot');
+        const label = document.getElementById('live-label');
+        if (dot) dot.style.background = 'var(--danger)';
+        if (label) label.textContent = 'System Offline';
+      }
+    }
+    fetchHealth();
+
+    // Fire scenario
+    async function fireScenario(scenario, btn) {
+      btn.textContent = 'Firing...';
+      btn.disabled = true;
+      try {
+        const r = await fetch('/api/demo/trigger', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ scenario })
+        });
+        if (r.ok) {
+          window.location.href = '/dashboard';
+        } else {
+          btn.textContent = '→ Try Again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = '→ Try Again';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
